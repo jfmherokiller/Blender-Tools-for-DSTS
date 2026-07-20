@@ -9,7 +9,7 @@ bl_info = {
         "description": "Imports model and animation files from Media.Vision titles.",
         "author": "Pherakki",
         "version": (0, 2),
-        "blender": (2, 80, 0),
+        "blender": (3, 0, 0),
         "location": "File > Import, File > Export",
         "warning": "",
         "wiki_url": "https://github.com/Pherakki/Blender-Tools-for-DSCS",

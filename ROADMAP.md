@@ -74,9 +74,20 @@ Blender  <-->  IntermediateFormat  <-->  DSTS format layer (NEW)
 ## Ground-truth references in this workspace
 - Format RE: `../RE/dsts_blender_model_format_scoping.md`, `../AnimationFixes/docs/LADDER-RE.md`
 - Parsers/oracle: `../dsts-extractor` (or github.com/jfmherokiller/dsts-extractor)
-- Live Blender testing: the 2.80 MCP backport (`../blender-mcp-280-backport`) — note the DSCS
-  add-on targets Blender 2.80; `dsts-extractor` FBX path wants Blender 4.x, so decide the target
-  Blender version early (glTF import works on both).
+## Target: Blender 3.0+ (baseline 3.0, developed/tested on 3.6 LTS)
+Decided. Rationale:
+- The **official blender-mcp addon** requires Blender 3.0+, so it runs natively for live
+  MCP testing — no 2.80 backport needed (that backport stays a DSCS-only convenience).
+- The DSCS base's 2.80-era mesh APIs (`create_normals_split`, `calc_normals_split`,
+  `normals_split_custom_set`) were removed in **Blender 4.1**, so they still exist on 3.x —
+  minimal API porting vs targeting 4.x.
+- `dsts-extractor` `.glb` imports via Blender's native glTF importer on 3.x.
+- Python note: Blender 3.0 = Python 3.9. When porting `dsts-extractor` modules (authored for
+  3.12, with `X | None` signature hints), add `from __future__ import annotations` so the hints
+  stay lazy strings and run on 3.9. Avoid `match`/walrus in ported hot paths only if we ever
+  need <3.10, otherwise 3.10+ syntax is fine on Blender 3.3+.
+
+`bl_info["blender"]` is set to `(3, 0, 0)`.
 
 ## Licensing / attribution
 - Base add-on: MIT, per Pherakki's Blender-Tools-for-DSCS `LICENSE` (retained).
